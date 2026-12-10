@@ -73,5 +73,7 @@ class Renderer:
         self._page.wait_for_timeout(250)
         destino.parent.mkdir(parents=True, exist_ok=True)
         self._page.screenshot(path=str(destino))
+        # La API de Meta acepta imágenes JPEG desde una URL pública.
+        self._page.screenshot(path=str(destino.with_suffix(".jpg")), type="jpeg", quality=90)
         log.info("Render %s → %s", contexto["plantilla"], destino.name)
         return destino

@@ -8,6 +8,7 @@ archivos aparte. La publica el workflow en GitHub Pages (ver contenido.yml).
 import base64
 import json
 import logging
+import shutil
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -69,6 +70,11 @@ def generar_pagina(dir_salida: Path, destino_dir: Path, n_dias: int = 7) -> Path
         piezas = _leer_piezas(lote)
         if piezas:
             dias.append({"fecha": _fecha_legible(lote.name), "piezas": piezas})
+            for pieza in sorted(p for p in lote.iterdir() if p.is_dir()):
+                for jpg in sorted(pieza.glob("*.jpg")):
+                    destino_jpg = destino_dir / "media" / lote.name / pieza.name / jpg.name
+                    destino_jpg.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(jpg, destino_jpg)
     env = Environment(loader=FileSystemLoader(DIR_PLANTILLAS), autoescape=True)
     html = env.get_template("pagina.html").render(
         dias=dias,

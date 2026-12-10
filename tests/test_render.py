@@ -39,6 +39,8 @@ def test_render_cada_plantilla_produce_png(tmp_path):
             destino = tmp_path / f"{i:02d}.png"
             r.render_placa(ctx, destino)
             assert destino.exists() and destino.stat().st_size > 1000
+            jpeg = destino.with_suffix(".jpg")
+            assert jpeg.exists() and jpeg.read_bytes().startswith(b"\xff\xd8")
 
 
 def _render(name, **extra):

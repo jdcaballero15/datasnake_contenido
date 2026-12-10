@@ -4,9 +4,8 @@
 # la primera corrida se lanza a mano con el botón de workflow_dispatch
 # (Actions → Generar contenido Juan Diego Data → Run workflow). De ahí en más el cron anda.
 #
-# La publicación a Instagram sigue siendo 100% MANUAL (sin Meta API): el dueño baja
-# el carrusel y lo postea a mano. Este workflow genera el lote, lo deja en Drive (y
-# como artifact de respaldo) y publica una página de descarga en GitHub Pages.
+# Con META_IG_TOKEN configurado, el carrusel se publica en Instagram luego de
+# desplegar las imágenes JPEG públicas en GitHub Pages.
 #
 # Secrets necesarios (Settings → Secrets and variables → Actions):
 #   GEMINI_API_KEY    — API key de https://aistudio.google.com (free tier)
@@ -15,6 +14,7 @@
 #                       no tienen cuota de almacenamiento en Drives personales)
 #   GDRIVE_FOLDER_ID  — ID de la carpeta destino en Drive
 #                       (el ID es lo que sigue a /folders/ en la URL de Drive)
+#   META_IG_TOKEN     — token de Instagram Login para @juandiego.data
 # Detalle paso a paso: MANUAL-TECNICO.md
 
 name: Generar contenido Juan Diego Data
@@ -146,6 +146,36 @@ jobs:
           # "deployment_queued" 10-20 min antes de arrancar, así que el action lo
           # abortaba justo antes de que la cola lo levantara. En milisegundos.
           timeout: 1500000   # 25 min
+
+      - name: Verificar conexión con Instagram
+        id: instagram
+        env:
+          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
+        run: |
+          if [ -n "$META_IG_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Instagram sin conectar: falta META_IG_TOKEN en los secrets de Actions"
+          fi
+
+      - name: Publicar carrusel en Instagram
+        if: ${{ steps.instagram.outputs.enabled == 'true' }}
+        env:
+          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
+          GITHUB_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python -m src.meta \
+            --publicar-lote "salida/lote-$(TZ=America/Argentina/Buenos_Aires date +%F)" \
+            --base-url "$GITHUB_PAGES_URL"
+
+      - name: Guardar IDs publicados
+        if: always()
+        run: |
+          if [ -f estado/publicaciones_meta.json ]; then
+            git add estado/publicaciones_meta.json
+            git commit -m "estado: publicaciones Meta $(date +%F)" || echo "sin cambios"
+            git push
+          fi
 
       - name: Guardar lote como artifact (respaldo)
         if: always()

@@ -75,3 +75,10 @@ def test_generar_pagina_multi_dia(tmp_path):
     # títulos e imágenes embebidas
     assert "ZERO COPY S3" in html and "DATA ENGINEER" in html
     assert base64.b64encode(b"PNGDATA-DOS").decode("ascii") in html
+
+
+def test_generar_pagina_expone_jpeg_para_meta(tmp_path):
+    lote = _crear_lote(tmp_path, "2026-12-10")
+    (lote / "01-novedad" / "01.jpg").write_bytes(b"JPGDATA")
+    pagina.generar_pagina(tmp_path, tmp_path / "web")
+    assert (tmp_path / "web/media/lote-2026-12-10/01-novedad/01.jpg").read_bytes() == b"JPGDATA"

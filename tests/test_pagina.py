@@ -13,7 +13,8 @@ def _crear_lote(parent: Path, fecha: str, tipo: str = "novedad", titulo: str = "
     (pieza / "02.png").write_bytes(b"PNGDATA-DOS")
     (pieza / "caption.txt").write_text("Mira esta herramienta #data", encoding="utf-8")
     (pieza / "meta.json").write_text(
-        json.dumps({"titulo": titulo, "tipo": tipo, "id": "x", "plan_b": False, "fecha": fecha}),
+        json.dumps({"titulo": titulo, "tipo": tipo, "id": "x", "plan_b": False,
+                    "fecha": fecha, "ig_handle": "juandiego.data"}),
         encoding="utf-8")
     return lote
 
@@ -29,6 +30,15 @@ def test_leer_piezas_arma_data_uris_e_imagenes_ordenadas(tmp_path):
     assert len(p["imagenes"]) == 2
     esperado = "data:image/png;base64," + base64.b64encode(b"PNGDATA-UNO").decode("ascii")
     assert p["imagenes"][0] == esperado
+
+
+def test_pagina_no_muestra_carruseles_de_la_marca_anterior(tmp_path):
+    lote = _crear_lote(tmp_path, "2026-12-09")
+    meta = lote / "01-novedad" / "meta.json"
+    datos = json.loads(meta.read_text(encoding="utf-8"))
+    datos["ig_handle"] = "data.snake"
+    meta.write_text(json.dumps(datos), encoding="utf-8")
+    assert pagina._leer_piezas(lote) == []
 
 
 def test_lotes_recientes_ordena_desc_y_filtra(tmp_path):

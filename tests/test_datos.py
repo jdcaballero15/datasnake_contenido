@@ -10,7 +10,7 @@ def _banco(nombre):
 
 def test_comparativas_tienen_opciones_ricas():
     items = _banco("comparativas")
-    assert len(items) == 15
+    assert len(items) >= 17
     for item in items:
         assert item["id"] and item["tarea"] and item["veredicto"]
         assert len(item["opciones"]) >= 2
@@ -31,3 +31,8 @@ def test_roles_tienen_skills_ricas():
             assert skill["nombre"], f"{item['id']}: skill sin nombre"
             assert len(skill["por_que"]) >= 30, f"{item['id']}: por_que pobre"
             assert len(skill["como_practicar"]) >= 30, f"{item['id']}: como_practicar pobre"
+
+
+def test_todos_los_bancos_tienen_respaldo_de_ingenieria():
+    for nombre in ("comparativas", "roles", "tips"):
+        assert any(item.get("enfoque") == "ingenieria" for item in _banco(nombre))

@@ -35,7 +35,7 @@
       "cuando_conviene": "Varios reportes comparten la misma transformación: un dataflow programado los alimenta a todos por igual.",
       "donde_duele": "Configurarlo bien lleva más tiempo que un script, y si el modelo cambia hay que tocar el dataflow con cuidado."}],
    "veredicto": "Si el reporte ya es estable, Python o un dataflow; VBA solo como parche rápido."},
-  {"id": "c04", "tarea": "Elegir dónde guardar los datos para analítica",
+  {"id": "c04", "enfoque": "ingenieria", "tarea": "Elegir dónde guardar los datos para analítica",
    "opciones": [
      {"nombre": "PostgreSQL",
       "cuando_conviene": "El volumen es moderado y querés control total del motor sin pagar por escalar algo que no necesitás.",
@@ -59,7 +59,7 @@
       "cuando_conviene": "Arrastrás y soltás campos y ves patrones visuales sin escribir nada; sirve para tantear rápido.",
       "donde_duele": "Si necesitás un cálculo específico que no es un agregado estándar, terminás peleando con fórmulas calculadas en vez de explorar."}],
    "veredicto": "Para una mirada rápida, Excel o Tableau; para explorar en profundidad, pandas."},
-  {"id": "c06", "tarea": "Unir dos tablas grandes por una clave común",
+  {"id": "c06", "enfoque": "ingenieria", "tarea": "Unir dos tablas grandes por una clave común",
    "opciones": [
      {"nombre": "SQL",
       "cuando_conviene": "Las tablas ya están en la base: el JOIN corre en el motor, optimizado, sin mover datos a tu máquina.",
@@ -119,7 +119,7 @@
       "cuando_conviene": "Los datos están en la base y son muchos: PERCENTILE_CONT calcula el corte directo en el motor, sin bajar nada.",
       "donde_duele": "No todos los motores soportan PERCENTILE_CONT igual, y en tablas enormes el cálculo puede pesar en la consulta."}],
    "veredicto": "Para revisar a ojo, formato condicional; para un criterio reproducible, IQR en pandas o SQL."},
-  {"id": "c11", "tarea": "Programar una tarea que corra todas las noches",
+  {"id": "c11", "enfoque": "ingenieria", "tarea": "Programar una tarea que corra todas las noches",
    "opciones": [
      {"nombre": "Task Scheduler (Windows)",
       "cuando_conviene": "Es una sola tarea en una máquina Windows que ya tenés: lo configurás desde la interfaz y listo.",
@@ -167,7 +167,7 @@
       "cuando_conviene": "Querés algo integrado al dashboard: el forecasting nativo sobre el visual de líneas no pide salir de la herramienta.",
       "donde_duele": "El modelo detrás es genérico y no lo podés ajustar fino; para un negocio con estacionalidad rara, se queda corto."}],
    "veredicto": "La línea de tendencia sirve para una idea rápida; para algo más sólido, un modelo dedicado."},
-  {"id": "c15", "tarea": "Traer datos de una API y guardarlos para analizar",
+  {"id": "c15", "enfoque": "ingenieria", "tarea": "Traer datos de una API y guardarlos para analizar",
    "opciones": [
      {"nombre": "Power Query",
       "cuando_conviene": "Es una conexión puntual: desde Excel o Power BI, la conexión web trae los datos sin escribir código.",
@@ -178,5 +178,17 @@
      {"nombre": "Low-code (Zapier/Make)",
       "cuando_conviene": "Necesitás conectar la API a una planilla sin escribir código y sin depender de que alguien mantenga un script.",
       "donde_duele": "El costo escala con el volumen de ejecuciones, y para lógica un poco compleja terminás peleando contra la interfaz visual."}],
-   "veredicto": "Power Query para algo puntual, Python cuando la conexión hay que mantenerla y versionarla."}
+   "veredicto": "Power Query para algo puntual, Python cuando la conexión hay que mantenerla y versionarla."},
+  {"id": "c16", "enfoque": "ingenieria", "tarea": "Transformar datos de forma repetible en cloud",
+   "opciones": [
+     {"nombre": "dbt", "cuando_conviene": "Las transformaciones son SQL y querés modelos versionados, pruebas y dependencias explícitas.", "donde_duele": "Necesitás un motor de datos detrás y mantener el proyecto; dbt no reemplaza la ingesta."},
+     {"nombre": "Databricks", "cuando_conviene": "El trabajo mezcla grandes volúmenes, archivos y transformaciones con Spark, SQL o Python.", "donde_duele": "Hay que controlar cómputo y costos; un notebook aislado no alcanza para un pipeline mantenible."},
+     {"nombre": "Microsoft Fabric", "cuando_conviene": "El equipo ya trabaja en el ecosistema Microsoft y quiere conectar ingesta, lakehouse y transformación.", "donde_duele": "Conviene entender capacidad y límites del entorno antes de mover todo el flujo a la plataforma."}],
+   "veredicto": "Elegí por el tipo de transformación y el entorno actual; las tres opciones requieren pruebas y monitoreo."},
+  {"id": "c17", "enfoque": "ingenieria", "tarea": "Cargar archivos nuevos a una plataforma de datos",
+   "opciones": [
+     {"nombre": "Snowflake COPY INTO", "cuando_conviene": "Los archivos llegan a un stage y necesitás cargarlos a una tabla con un proceso controlado.", "donde_duele": "Tenés que definir formato, errores y frecuencia; el comando solo no monitorea la llegada de archivos."},
+     {"nombre": "Databricks Auto Loader", "cuando_conviene": "Llegan archivos con frecuencia a cloud storage y querés incorporarlos a un pipeline incremental.", "donde_duele": "Hay que diseñar checkpoints y evolución del esquema para poder recuperar una corrida fallida."},
+     {"nombre": "Fabric Data Factory", "cuando_conviene": "Necesitás mover datos entre orígenes y un lakehouse con un pipeline visual y programado.", "donde_duele": "La copia no resuelve por sí sola deduplicación, validación ni modelo de datos."}],
+   "veredicto": "Primero definí cómo llegan los archivos, cómo detectás duplicados y cómo recuperás fallos; después elegí la herramienta."}
 ]

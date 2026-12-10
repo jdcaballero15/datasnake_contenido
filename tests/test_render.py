@@ -45,8 +45,8 @@ def _render(name, **extra):
     ctx = {"kicker": "tip 01", "titulo": "TOP N EN SQL", "deck": "Sin subconsultas.",
            "secciones": SECCIONES, "tag": "Tip", "subtitulo": "Eslogan",
            "slide_index": 2, "slide_total": 4, "variant": "dark", "c": C,
-           "logo_uri": "data:,", "ig_handle": "data.snake",
-           "eslogan": "Herramientas, resultados y carrera en data"}
+           "ig_handle": "juandiego.data",
+           "eslogan": "Ingeniería de datos en la práctica"}
     ctx.update(extra)
     return Renderer(get_config()).env.get_template(f"{name}.html").render(**ctx)
 
@@ -58,6 +58,15 @@ def test_contenido_tiene_shell_de_carrusel():
     assert "02 / 04" in html
     assert 'class="progress-dot active"' in html
     assert "DESLIZA" in html and "GUARDAR" in html
+
+
+@pytest.mark.parametrize("plantilla", ["portada", "contenido", "cierre"])
+def test_carrusel_muestra_solo_la_nueva_cuenta(plantilla):
+    html = _render(plantilla, ig_handle=get_config().ig_handle)
+    assert "@juandiego.data" in html
+    assert "data.snake" not in html.lower()
+    assert "Data Snake" not in html
+    assert "brand-logo" not in html
 
 
 def test_contenido_pinta_todas_las_secciones_con_su_label():

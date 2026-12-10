@@ -12,7 +12,7 @@
      {"nombre": "Comunicar hallazgos",
       "por_que": "Un análisis que no se entiende no existe: te van a medir por la decisión que gatillaste, no por la query.",
       "como_practicar": "Contá cada análisis en tres frases: qué preguntaste, qué encontraste, qué habría que hacer."}]},
-  {"id": "r02", "rol": "Analytics Engineer",
+  {"id": "r02", "enfoque": "ingenieria", "rol": "Analytics Engineer",
    "gancho": "Deja la data lista y confiable para que otros la usen.",
    "herramientas": ["dbt", "SQL", "Snowflake/BigQuery", "git"],
    "skills": [
@@ -28,7 +28,7 @@
      {"nombre": "Git",
       "por_que": "Los modelos de datos se revisan en pull requests como cualquier código: sin git no hay forma de saber quién cambió qué y por qué.",
       "como_practicar": "Subí tu proyecto dbt a un repo, trabajá en una rama por cambio y armá un pull request con la descripción del impacto."}]},
-  {"id": "r03", "rol": "Data Engineer",
+  {"id": "r03", "enfoque": "ingenieria", "rol": "Data Engineer",
    "gancho": "Construye la infraestructura que mueve los datos de un lado a otro.",
    "herramientas": ["Python", "Airflow", "Spark", "SQL"],
    "skills": [
@@ -108,7 +108,7 @@
      {"nombre": "Ingeniería de software",
       "por_que": "Te integrás a un equipo de ingeniería, no solo de datos: tests, control de versiones y código revisable son la base, no un extra.",
       "como_practicar": "Agregale tests unitarios a las funciones clave de tu último proyecto de ML antes de darlo por terminado."}]},
-  {"id": "r08", "rol": "Data Architect",
+  {"id": "r08", "enfoque": "ingenieria", "rol": "Data Architect",
    "gancho": "Define cómo se guardan y fluyen los datos en toda la empresa.",
    "herramientas": ["SQL", "data warehouses en la nube", "herramientas de modelado"],
    "skills": [
@@ -140,7 +140,7 @@
      {"nombre": "Storytelling con datos",
       "por_que": "El equipo de producto decide con el relato que armás alrededor del número, no con la tabla en sí.",
       "como_practicar": "Tomá el resultado de un análisis tuyo y armá unas slides que cuenten qué pasó, por qué, y qué recomendás hacer."}]},
-  {"id": "r10", "rol": "Data Governance Analyst",
+  {"id": "r10", "enfoque": "ingenieria", "rol": "Data Governance Analyst",
    "gancho": "Cuida que los datos sean confiables y estén bien documentados.",
    "herramientas": ["catálogos de datos", "SQL", "Excel"],
    "skills": [
@@ -172,7 +172,7 @@
      {"nombre": "Comunicación con negocio",
       "por_que": "El reporte lo pidió alguien con una pregunta concreta, y si no la entendés bien terminás construyendo el tablero equivocado.",
       "como_practicar": "Antes de tu próximo reporte, escribí en una frase la pregunta de negocio que tiene que responder, y confirmala con quien lo pidió."}]},
-  {"id": "r12", "rol": "Data Quality Analyst",
+  {"id": "r12", "enfoque": "ingenieria", "rol": "Data Quality Analyst",
    "gancho": "Se asegura de que nadie tome decisiones con datos rotos.",
    "herramientas": ["SQL", "Python", "Excel"],
    "skills": [

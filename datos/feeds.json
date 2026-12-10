@@ -1,6 +1,6 @@
 [
-  {"nombre": "Power BI", "url": "https://powerbi.microsoft.com/en-us/blog/feed/"},
-  {"nombre": "AWS Big Data", "url": "https://aws.amazon.com/blogs/big-data/feed/"},
-  {"nombre": "Tableau", "url": "https://www.tableau.com/blog/feed"},
-  {"nombre": "Anthropic News", "url": "https://www.anthropic.com/news/rss.xml"}
+  {"nombre": "Azure Databricks", "url": "https://learn.microsoft.com/en-us/azure/databricks/feed.xml", "solo_titulo": true, "palabras_clave": ["lakeflow", "delta", "pipeline", "spark", "ingest", "job", "unity catalog", "warehouse", "streaming", "connector"]},
+  {"nombre": "Microsoft Fabric", "url": "https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs", "solo_titulo": true, "palabras_clave": ["pipeline", "lakehouse", "warehouse", "onelake", "data factory", "dataflow", "mirroring", "spark", "ingest", "notebook"]},
+  {"nombre": "dbt", "url": "https://docs.getdbt.com/feeds/release-notes-rss.xml", "palabras_clave": ["model", "test", "state", "adapter", "incremental", "orchestration", "semantic layer", "lineage"]},
+  {"nombre": "AWS Big Data", "url": "https://aws.amazon.com/blogs/big-data/feed/", "solo_titulo": true, "palabras_clave": ["pipeline", "glue", "redshift", "kinesis", "data lake", "etl", "streaming"]}
 ]

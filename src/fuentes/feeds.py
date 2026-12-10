@@ -77,6 +77,12 @@ def elegir_novedad(cfg: Config, ahora: datetime | None = None, parse=feedparser.
             fecha = _fecha(e)
             if not eid or eid in vistas or fecha is None or fecha < limite:
                 continue
+            palabras = feed.get("palabras_clave", [])
+            titulo = getattr(e, "title", "")
+            resumen = "" if feed.get("solo_titulo") else getattr(e, "summary", "")
+            texto = _normalizar(f"{titulo} {resumen}")
+            if palabras and not any(_normalizar(palabra) in texto for palabra in palabras):
+                continue
             candidatas.append((fecha, {
                 "id": eid,
                 "titulo": getattr(e, "title", "").strip(),

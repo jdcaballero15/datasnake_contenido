@@ -10,8 +10,8 @@ def test_palette_is_data_snake_dark():
 
 
 def test_brand_strings():
-    assert config.ESLOGAN == "Herramientas, resultados y carrera en data"
-    assert get_config().ig_handle == "data.snake"
+    assert config.ESLOGAN == "Ingeniería de datos en la práctica"
+    assert get_config().ig_handle == "juandiego.data"
 
 
 def test_piezas_por_dia_default_uno():

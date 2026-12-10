@@ -13,7 +13,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
 from src.config import (COLOR_ACENTO, COLOR_BORDE, COLOR_FONDO, COLOR_SURFACE,
-                        COLOR_TEXTO, COLOR_TEXTO_SEC, GRAD_A, GRAD_B, RAIZ)
+                        COLOR_TEXTO, COLOR_TEXTO_SEC, GRAD_A, GRAD_B, RAIZ, get_config)
 
 log = logging.getLogger("sosiego.web")
 
@@ -32,6 +32,8 @@ def _leer_piezas(lote_dir: Path) -> list[dict]:
         meta_json = carpeta / "meta.json"
         if meta_json.exists():
             meta = json.loads(meta_json.read_text(encoding="utf-8"))
+        if meta.get("ig_handle") != get_config().ig_handle:
+            continue
         cap = carpeta / "caption.txt"
         caption = cap.read_text(encoding="utf-8") if cap.exists() else ""
         imagenes = [_data_uri(png) for png in sorted(carpeta.glob("*.png"))]

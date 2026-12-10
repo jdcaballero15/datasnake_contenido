@@ -1,4 +1,4 @@
-"""Configuración de Data Snake. TODO lo ajustable vive acá."""
+"""Configuración de @juandiego.data. TODO lo ajustable vive acá."""
 
 import os
 from dataclasses import dataclass, field
@@ -36,26 +36,20 @@ TIPOS_EVERGREEN = ["comparativa", "rol", "tip"]
 # Ventana de frescura de las novedades (la corrida es semanal).
 FRESCURA_DIAS = 14
 
-# Filtro de novedades: si el título o el resumen de una novedad RSS pega con
-# alguno de estos términos, se descarta por "demasiado técnica/enterprise" y la
-# corrida cae a un evergreen amigable. El público es curioso→junior, no infra
-# senior. Match por substring, sin distinguir mayúsculas ni acentos. Editá la
-# lista a gusto: agregá lo que veas colarse, sacá lo que filtre de más.
+# Filtra infraestructura ajena al foco editorial. Lakehouse, Spark, orquestación
+# y pipelines sí son temas de ingeniería de datos.
 TEMAS_VETADOS = [
-    "redshift", "cross-account", "cross account", "sagemaker", "iam", "vpc",
-    "kubernetes", "k8s", "terraform", "cluster", "clúster", "airflow",
-    "kafka", "spark", "hadoop", "emr", "glue", "athena", "lambda", "s3 bucket",
-    "data lake", "lakehouse", "warehouse migration", "cdc", "orchestration",
-    "pipeline de datos", "ci/cd", "devops", "governance", "gobierno de datos",
+    "cross-account", "cross account", "sagemaker", "iam", "vpc",
+    "kubernetes", "k8s", "terraform", "emr", "aws lambda", "ci/cd", "devops",
 ]
 
-ESLOGAN = "Herramientas, resultados y carrera en data"
+ESLOGAN = "Ingeniería de datos en la práctica"
 
 # Doble CTA fija del caption (señales del algoritmo: compartir + guardar), tono tech.
 CTA_COMPARTIR = "📩 Mandáselo a alguien que esté metido en data."
 CTA_GUARDAR = "🔖 Guardalo para tu próximo proyecto."
 
-HASHTAGS_DEFAULT = ["data", "analytics", "powerbi", "sql", "python"]
+HASHTAGS_DEFAULT = ["ingenieriadedatos", "dataengineering", "pipelines", "dbt", "cloud"]
 
 # Reels de slideshow: apagados. La cuenta publica solo carruseles; el código
 # queda para cuando haga falta. Poner True acá (y ffmpeg en el workflow) lo revive.
@@ -70,8 +64,7 @@ class Config:
     dir_estado: Path = RAIZ / "estado"
     dir_salida: Path = RAIZ / "salida"
     dir_plantillas: Path = RAIZ / "plantillas"
-    ruta_logo: Path = RAIZ / "marca" / "logos" / "logo.png"
-    ig_handle: str = "data.snake"
+    ig_handle: str = "juandiego.data"
     piezas_por_dia: int = PIEZAS_POR_DIA
     tipos_evergreen: list = field(default_factory=lambda: list(TIPOS_EVERGREEN))
     reel_activado: bool = REEL_ACTIVADO

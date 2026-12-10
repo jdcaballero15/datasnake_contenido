@@ -5,9 +5,7 @@ está en el README). Un solo navegador por lote: usar Renderer como context
 manager para no pagar el arranque de Chromium por placa.
 """
 
-import base64
 import logging
-import mimetypes
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -20,14 +18,6 @@ from src.config import (COLOR_ACENTO, COLOR_BORDE, COLOR_FONDO, COLOR_HUESO,
 log = logging.getLogger("sosiego.render")
 
 ANCHO, ALTO = 1080, 1350
-
-
-def _como_data_uri(ruta: Path) -> str:
-    """Imagen como data URI: Chromium no carga file:// desde set_content,
-    así que el logo va incrustado en el HTML."""
-    mime = mimetypes.guess_type(str(ruta))[0] or "image/png"
-    b64 = base64.b64encode(ruta.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{b64}"
 
 
 class Renderer:
@@ -68,7 +58,6 @@ class Renderer:
         contexto.setdefault("slide_index", 1)
         contexto.setdefault("slide_total", 1)
         contexto.setdefault("variant", "dark")
-        contexto.setdefault("logo_uri", _como_data_uri(self.cfg.ruta_logo))
         contexto.setdefault("ig_handle", self.cfg.ig_handle)
         contexto.setdefault("eslogan", ESLOGAN)
         contexto.setdefault("c", {

@@ -26,3 +26,17 @@ def test_registrar_usados_persists(tmp_path):
     cfg.dir_estado = tmp_path
     bancos.registrar_usados(cfg, "roles", ["r01"])
     assert bancos.cargar_usados(cfg)["roles"] == ["r01"]
+
+
+def test_seleccionar_prioriza_ingenieria_y_renueva_su_rotacion(tmp_path):
+    cfg = get_config()
+    cfg.dir_datos = tmp_path
+    cfg.dir_estado = tmp_path
+    (tmp_path / "tips.json").write_text(json.dumps([
+        {"id": "bi", "titulo": "Un tablero"},
+        {"id": "de", "titulo": "Un pipeline", "enfoque": "ingenieria"},
+    ]), encoding="utf-8")
+
+    assert bancos.seleccionar(cfg, "tips", 1, seed=1)[0]["id"] == "de"
+    bancos.registrar_usados(cfg, "tips", ["de"])
+    assert bancos.seleccionar(cfg, "tips", 1, seed=2)[0]["id"] == "de"

@@ -1,4 +1,4 @@
-"""Bancos JSON locales: la fuente evergreen de Data Snake.
+"""Bancos JSON locales: la fuente evergreen de @juandiego.data.
 
 Comparativas, roles y tips no caducan, así que viven en datos/*.json y Gemini
 los desarrolla directo desde ahí; lo que sí es actualidad (novedades del mundo
@@ -47,6 +47,9 @@ def seleccionar(cfg: Config, banco: str, cantidad: int, seed: int) -> list[dict]
     se resetea la rotación y se vuelve a elegir entre todos.
     """
     items = cargar_banco(cfg, banco)
+    enfocados = [item for item in items if item.get("enfoque") == "ingenieria"]
+    if enfocados:
+        items = enfocados
     usados = set(cargar_usados(cfg).get(banco, []))
     libres = [i for i in items if i["id"] not in usados]
     if len(libres) < cantidad:

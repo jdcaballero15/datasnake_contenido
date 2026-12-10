@@ -198,7 +198,7 @@ def armar_pieza(indice, tipo, item, red, cfg, renderer, lote_dia, variante_cover
     (carpeta / "meta.json").write_text(json.dumps({
         "titulo": red.get("titulo_portada", "").replace("\n", " "), "tipo": tipo,
         "id": item.get("id", ""), "plan_b": bool(red.get("plan_b")),
-        "fecha": str(date.today()),
+        "fecha": str(date.today()), "ig_handle": cfg.ig_handle,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     return carpeta
 
@@ -265,7 +265,7 @@ DRY_RUN = {
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Genera el lote semanal de Data Snake")
+    parser = argparse.ArgumentParser(description="Genera el lote diario de @juandiego.data")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")

@@ -2,7 +2,7 @@
 #
 # IMPORTANTE: el PRIMER cron de un workflow nuevo no suele dispararse solo;
 # la primera corrida se lanza a mano con el botón de workflow_dispatch
-# (Actions → Generar contenido Data Snake → Run workflow). De ahí en más el cron anda.
+# (Actions → Generar contenido Juan Diego Data → Run workflow). De ahí en más el cron anda.
 #
 # La publicación a Instagram sigue siendo 100% MANUAL (sin Meta API): el dueño baja
 # el carrusel y lo postea a mano. Este workflow genera el lote, lo deja en Drive (y
@@ -17,7 +17,7 @@
 #                       (el ID es lo que sigue a /folders/ en la URL de Drive)
 # Detalle paso a paso: MANUAL-TECNICO.md
 
-name: Generar contenido Data Snake
+name: Generar contenido Juan Diego Data
 
 on:
   workflow_dispatch:

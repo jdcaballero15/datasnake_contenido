@@ -1,4 +1,4 @@
-# Manual técnico — Data Snake Contenido
+# Manual técnico — Juan Diego Data Contenido
 
 Manual vivo del sistema. Es el resumen de **cómo queda todo funcionando**; el detalle
 histórico de cada decisión de diseño vive en `docs/superpowers/specs/` y los planes de
@@ -10,7 +10,7 @@ Cada domingo a las 08:00 ARG, un workflow de GitHub Actions:
 
 1. Junta ideas: **1 novedad** de herramientas (RSS, la más fresca no usada) + **2 evergreen**
    (comparativa / rol / tip, rotando desde bancos JSON locales sin repetir).
-2. Las redacta con **Gemini** (free tier) en la voz de marca de Data Snake; si Gemini falla
+2. Las redacta con **Gemini** (free tier) en la voz de marca de Juan Diego Data; si Gemini falla
    dos intentos, cae a un **plan B local** (texto armado a mano desde el propio item, sin IA).
 3. Renderiza cada pieza como **carrusel PNG 1080×1350** (Playwright + Chromium sobre
    plantillas Jinja2, tema oscuro de marca). **Solo carruseles**: el reel de slideshow
@@ -20,7 +20,7 @@ Cada domingo a las 08:00 ARG, un workflow de GitHub Actions:
 5. Commitea el estado (`estado/*.json`) para no repetir contenido la próxima semana.
 
 **Publicación 100% manual**: no hay autopublicación ni API de Meta. El dueño de
-`@data.snake` abre la carpeta en la app de Drive del teléfono y sube el carrusel a mano.
+`@juandiego.data` abre la carpeta en la app de Drive del teléfono y sube el carrusel a mano.
 No existe un workflow "publicar" — solo este, de generación + entrega.
 
 **Si falta un secret, la corrida falla a propósito** (paso *Chequear secrets*): antes
@@ -146,7 +146,7 @@ Settings → Secrets and variables → Actions. Solo 3 secrets, ninguno más:
 | `GDRIVE_FOLDER_ID` | ID de la carpeta destino en Drive (lo que sigue a `/folders/` en la URL) |
 
 El primer cron de un workflow recién creado no se dispara solo en GitHub Actions: la
-primera corrida hay que lanzarla a mano (Actions → *Generar contenido Data Snake* →
+primera corrida hay que lanzarla a mano (Actions → *Generar contenido Juan Diego Data* →
 *Run workflow*). De ahí en más el cron corre semana a semana sin intervención.
 
 ## 7. Cómo cambiar cada cosa (tabla de knobs)

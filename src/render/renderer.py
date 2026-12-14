@@ -11,6 +11,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 from playwright.sync_api import sync_playwright
 
+from src.render.iconos import iconos_en_titulo
 from src.config import (COLOR_ACENTO, COLOR_BORDE, COLOR_FONDO, COLOR_HUESO,
                         COLOR_SURFACE, COLOR_TEXTO, COLOR_TEXTO_SEC, COLORES_PORTADA, ESLOGAN,
                         GRAD_A, GRAD_B, Config)
@@ -60,6 +61,8 @@ class Renderer:
         contexto.setdefault("variant", "dark")
         contexto.setdefault("ig_handle", self.cfg.ig_handle)
         contexto.setdefault("eslogan", ESLOGAN)
+        if contexto["plantilla"] == "portada":
+            contexto.setdefault("iconos_herramientas", iconos_en_titulo(contexto.get("titulo", "")))
         contexto.setdefault("c", {
             "fondo": COLOR_FONDO, "texto": COLOR_TEXTO, "acento": COLOR_ACENTO,
             "borde": COLOR_BORDE, "surface": COLOR_SURFACE, "texto_sec": COLOR_TEXTO_SEC,

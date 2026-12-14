@@ -7,6 +7,13 @@
   </header>
   <div class="kicker">{{ tag }}</div>
   <h1 class="title">{{ titulo }}</h1>
+  {% if iconos_herramientas %}
+  <div class="cover-tools" aria-label="Herramientas mencionadas">
+    {% for icono in iconos_herramientas %}
+    <span class="cover-tool"><img src="{{ icono.uri }}" alt="" /><span>{{ icono.nombre }}</span></span>
+    {% endfor %}
+  </div>
+  {% endif %}
   <p class="cover-deck">{{ subtitulo|default(eslogan) }}</p>
   <footer class="plate-footer">
     <span>DESLIZA →</span>

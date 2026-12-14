@@ -43,12 +43,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-      actions: read
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -138,6 +133,38 @@ jobs:
         with:
           path: salida/web
 
+      - name: Guardar lote como artifact (respaldo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: lote, path: salida/, retention-days: 14 }
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - run: pip install requests==2.32.5
+
+      - name: Recuperar lote para Instagram
+        uses: actions/download-artifact@v4
+        with:
+          name: lote
+          path: salida
+
       - name: Esperar artifact de Pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -155,12 +182,6 @@ jobs:
       - name: Publicar en Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # El default son 10 min y se queda corto. En la degradación de Pages de
-          # jul-ago 2026 (2026-08-06 acá) el deploy se acepta pero queda en
-          # "deployment_queued" 10-20 min antes de arrancar, así que el action lo
-          # abortaba justo antes de que la cola lo levantara. En milisegundos.
-          timeout: 1500000   # 25 min
 
       - name: Verificar conexión con Instagram
         id: instagram
@@ -179,20 +200,19 @@ jobs:
           META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
           GITHUB_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
+          lote=$(find salida -mindepth 1 -maxdepth 1 -type d -name 'lote-*' | sort | tail -n 1)
+          test -n "$lote"
           python -m src.meta \
-            --publicar-lote "salida/lote-$(TZ=America/Argentina/Buenos_Aires date +%F)" \
+            --publicar-lote "$lote" \
             --base-url "$GITHUB_PAGES_URL"
 
       - name: Guardar IDs publicados
         if: always()
         run: |
           if [ -f estado/publicaciones_meta.json ]; then
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
             git add estado/publicaciones_meta.json
             git commit -m "estado: publicaciones Meta $(date +%F)" || echo "sin cambios"
             git push
           fi
-
-      - name: Guardar lote como artifact (respaldo)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: lote, path: salida/, retention-days: 14 }

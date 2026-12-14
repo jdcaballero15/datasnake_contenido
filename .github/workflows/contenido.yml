@@ -43,6 +43,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -136,6 +137,20 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: salida/web
+
+      - name: Esperar artifact de Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for intento in $(seq 1 24); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages") | .id' | grep -q .; then
+              exit 0
+            fi
+            echo "Artifact de Pages todavía no visible; intento $intento/24"
+            sleep 5
+          done
+          echo "::error::El artifact de Pages no apareció en la API tras 2 minutos"
+          exit 1
 
       - name: Publicar en Pages
         id: deployment

@@ -57,3 +57,15 @@ def iconos_en_titulo(titulo: str) -> list[dict[str, str]]:
         {"nombre": nombre, "uri": _uri_icono(archivo)}
         for _, nombre, archivo in sorted(encontrados)
     ]
+
+
+MAX_ICONOS_PORTADA = 3
+
+
+def iconos_en_portada(titulo: str, subtitulo: str = "", maximo: int = MAX_ICONOS_PORTADA) -> list[dict[str, str]]:
+    """Iconos de la portada: primero los del título, después los del subtítulo
+    que no estén ya, con un tope para que no se llene de logos."""
+    iconos = iconos_en_titulo(titulo)
+    vistos = {i["nombre"] for i in iconos}
+    iconos += [i for i in iconos_en_titulo(subtitulo) if i["nombre"] not in vistos]
+    return iconos[:maximo]

@@ -54,5 +54,6 @@
  "61826b0135c3e5cc7bf07ddf5916fe74beef8fb7",
  "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#run-lakewatch-cloud-storage-ingestion-when-files-arrive",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#run-lakewatch-cloud-storage-ingestion-when-files-arrive",
- "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Iceberg-path-rewriting-for-OneLake-shortcuts-Generally-Available/ba-p/5464414"
+ "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Iceberg-path-rewriting-for-OneLake-shortcuts-Generally-Available/ba-p/5464414",
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#appfigures-connector-beta"
 ]

@@ -58,5 +58,6 @@
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#appfigures-connector-beta",
  "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Use-Google-BigQuery-data-with-Power-BI-through-Microsoft-Fabric/ba-p/5449302",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ingest-anthropic-audit-activities-chats-and-messages-into-lakewatch-beta",
- "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-data-silos-to-OneLake-Wallenius-Wilhelmsen-s-journey-from/ba-p/5468365"
+ "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-data-silos-to-OneLake-Wallenius-Wilhelmsen-s-journey-from/ba-p/5468365",
+ "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#ingest-sentinelone-activity-logs-with-lakewatch-beta"
 ]

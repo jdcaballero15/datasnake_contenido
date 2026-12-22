@@ -61,5 +61,6 @@
  "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-data-silos-to-OneLake-Wallenius-Wilhelmsen-s-journey-from/ba-p/5468365",
  "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#ingest-sentinelone-activity-logs-with-lakewatch-beta",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#improved-lakeflow-performance-observability-is-now-on-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
- "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ingest-sentinelone-activity-logs-with-lakewatch-beta"
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ingest-sentinelone-activity-logs-with-lakewatch-beta",
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deployment-jobs-are-now-generally-available"
 ]

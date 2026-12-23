@@ -62,5 +62,6 @@
  "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#ingest-sentinelone-activity-logs-with-lakewatch-beta",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#improved-lakeflow-performance-observability-is-now-on-by-default-for-workspaces-with-the-compliance-security-profile-enabled",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#ingest-sentinelone-activity-logs-with-lakewatch-beta",
- "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deployment-jobs-are-now-generally-available"
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#deployment-jobs-are-now-generally-available",
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#zerobus-ingest-persistent-streams-are-in-beta"
 ]

@@ -68,5 +68,6 @@
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#oracle-integrated-change-data-capture-cdc-connector-is-now-generally-available",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#adobe-analytics-connector-is-available-in-beta",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#tiktok-ads-connector-ga",
- "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#google-ads-connector-ga"
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#google-ads-connector-ga",
+ "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#ingest-pagerduty-audit-records-and-incident-log-entries-into-lakewatch-beta"
 ]

@@ -72,5 +72,6 @@
  "https://learn.microsoft.com/azure/databricks/release-notes/lakewatch#ingest-pagerduty-audit-records-and-incident-log-entries-into-lakewatch-beta",
  "92023fe218c59cce1386d89fdfe0b5eb79926265",
  "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#lakeflow-designer-updates-for-december-29-2026",
- "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks"
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#pass-task-values-up-to-8-mb-between-lakeflow-jobs-tasks",
+ "https://learn.microsoft.com/azure/databricks/release-notes/product/2026/december#outlook-connector-ga"
 ]
